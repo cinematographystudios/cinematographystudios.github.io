@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Film: a movie and TV trivia game</title>
+<meta name="description" content="Read the clue, guess the title. 500 films and 500 series, playable offline in 8 languages. Free on Google Play.">
+<meta property="og:title" content="Guess the Film">
+<meta property="og:description" content="Films and series. One clue at a time.">
+<meta property="og:image" content="https://cinematographystudios.github.io/assets/share.png">
+<meta property="og:url" content="https://cinematographystudios.github.io/">
+<meta name="theme-color" content="#7d1626">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Antonio;src:url(assets/Antonio-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/Figtree-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/Figtree-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#1b0b12;--wine:#7d1626;--red:#8b1c2a;--gold:#f4c34e;--cream:#f8ecd6}
+*{box-sizing:border-box;margin:0}
+body{font:500 18px/1.55 Figtree,system-ui,sans-serif;background:var(--ink);color:var(--cream)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.hero{background:repeating-linear-gradient(90deg,var(--wine) 0 32px,var(--red) 32px 64px)}
+.lang{display:flex;justify-content:flex-end;gap:4px;padding-top:16px}
+.lang button{font:700 15px Figtree,sans-serif;color:var(--cream);background:none;border:0;padding:12px 14px;border-radius:8px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.stage{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end;padding-top:24px}
+.say{align-self:center;padding-bottom:56px}
+h1{font:700 clamp(64px,11vw,128px)/1.04 Antonio,Impact,sans-serif;color:var(--gold);text-wrap:balance}
+.say p{font-size:21px;max-width:26em;margin:20px 0 32px}
+.ticket{display:inline-block;position:relative;background:var(--gold);color:var(--ink);text-decoration:none;font:700 26px/1.2 Antonio,Impact,sans-serif;padding:20px 40px;border-radius:8px;
+-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket:hover{background:var(--cream)}
+.ticket:focus-visible{outline:0;background:var(--cream);text-decoration:underline}
+.otto{display:block;width:100%;max-width:380px;height:auto;margin-left:auto;border-radius:200px 200px 0 0}
+.reel{display:flex;gap:16px;overflow-x:auto;padding:56px max(24px,calc((100vw - 1032px)/2));scroll-snap-type:x proximity}
+.reel img{flex:none;width:248px;height:auto;border-radius:12px;scroll-snap-align:center}
+.about{padding-bottom:64px}
+.about p{max-width:38em}
+.about p+p{margin-top:16px}
+footer{border-top:1px solid #45202c;padding:24px 0 40px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px}
+footer a{padding:8px 0}
+footer span{padding:8px 0;margin-right:auto}
+@media(max-width:720px){.stage{grid-template-columns:1fr;gap:0}.say{padding-bottom:40px}.otto{margin:0 auto;max-width:280px}.reel{padding-block:40px}.reel img{width:216px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="lang"><button type="button" data-l="en">English</button><button type="button" data-l="tr">Türkçe</button></div>
+<div class="stage">
+<div class="say">
+<h1 data-t="h">Guess the Film</h1>
+<p data-t="p">Read the clue, name the title. 500 films and 500 series are waiting at the box office.</p>
+<a class="ticket" data-t="b" href="https://play.google.com/store/apps/details?id=com.cinematography.guessthefilm">Get it on Google Play</a>
+</div>
+<img class="otto" src="assets/otto.webp" width="399" height="430" alt="Otto, the box office clerk, in a red cap and round glasses">
+</div></div></header>
+<main>
+<div class="reel" tabindex="0" role="region" aria-label="Screenshots"></div>
+<div class="wrap about">
+<p data-t="a1">Spell the title letter by letter, or pick it from four choices. Come back each day for the film of the day, keep a ticket for every title you get right, and send a friend a code to duel on the same questions.</p>
+<p data-t="a2">Free, no account needed, and it works offline. Playable in English, Turkish, Spanish, Brazilian Portuguese, French, German, Hindi and Indonesian.</p>
+</div>
+</main>
+<footer><div class="wrap">
+<span>Cinematography Studios</span>
+<a href="mailto:cinematoggraphy@gmail.com" data-t="c">Contact</a>
+<a href="https://sites.google.com/view/guess-the-film-privacy" data-t="g">Privacy policy</a>
+</div></footer>
+<script>
+const T={en:{h:"Guess the Film"},tr:{h:"Filmi Tahmin Et",
+p:"İpucunu oku, adını bul. Gişede seni 500 film ve 500 dizi bekliyor.",
+b:"Google Play'den indir",
+a1:"Adı harf harf yaz ya da dört seçenek arasından bul. Her gün günün filmi için uğra, bildiğin her yapımın biletini sakla, arkadaşına kod gönderip aynı sorularda düello yap.",
+a2:"Ücretsiz, hesap istemiyor ve internetsiz çalışıyor. İngilizce, Türkçe, İspanyolca, Brezilya Portekizcesi, Fransızca, Almanca, Hintçe ve Endonezce oynanabiliyor.",
+c:"İletişim",g:"Gizlilik politikası"}};
+const S={en:["Meet Otto at the box office","Read the clue, spell the title","Or pick from four","Win a ticket for every film","Duel a friend with a code","Collect all 1,000 titles"],tr:null};
+document.querySelectorAll("[data-t]").forEach(e=>T.en[e.dataset.t]=e.textContent);
+const reel=document.querySelector(".reel");
+function set(l){
+ document.documentElement.lang=l;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
+ document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ reel.innerHTML="";
+ for(let k=1;k<7;k++){const i=new Image(540,960);i.src=`assets/${l}${k}.webp`;i.alt=(l==="tr"?"Ekran görüntüsü ":"Screenshot ")+k+(S[l]?": "+S[l][k-1]:"");reel.append(i)}
+}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>set(b.dataset.l));
+set((navigator.language||"").startsWith("tr")?"tr":"en");
+</script>
+</body>
+</html>
